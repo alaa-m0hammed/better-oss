@@ -68,3 +68,4 @@ def fake_claude(run_script):
 
 def hook_input(command, cwd=".", tool="Bash"):
     return json.dumps({"tool_name": tool, "tool_input": {"command": command}, "cwd": str(cwd)})
+
