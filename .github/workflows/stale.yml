@@ -1,0 +1,44 @@
+name: Stale
+
+# Marks issues and pull requests that have gone quiet, then closes them after a
+# grace period. Items with an exempt label, and draft pull requests, are left
+# alone. The behavior is described in docs/MAINTAINING.md.
+
+on:
+  schedule:
+    - cron: "30 5 * * *"   # daily, 05:30 UTC
+  workflow_dispatch:        # lets a maintainer run it by hand
+
+permissions:
+  contents: read
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639 # v9.1.0
+        with:
+          # TEMPORARY while testing on a fork: logs what would happen, changes nothing.
+          debug-only: true
+          days-before-issue-stale: 90
+          days-before-issue-close: 14
+          days-before-pr-stale: 45
+          days-before-pr-close: 14
+          exempt-issue-labels: "good first issue,help wanted,maintainer,release"
+          exempt-pr-labels: "good first issue,help wanted,maintainer,release"
+          exempt-draft-pr: true
+          stale-issue-message: >
+            This issue has been quiet for a while, so it may be closed with a
+            note; you are welcome to reopen it.
+          stale-pr-message: >
+            This pull request has been quiet for a while, so it may be closed
+            with a note; you are welcome to reopen it.
+          close-issue-message: >
+            Closing this issue after a further period without activity. You are
+            welcome to reopen it.
+          close-pr-message: >
+            Closing this pull request after a further period without activity.
+            You are welcome to reopen it.
