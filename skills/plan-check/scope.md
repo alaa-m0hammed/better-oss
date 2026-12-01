@@ -35,3 +35,4 @@ The readers are strangers, and four rules apply:
   posted the plan comment, say so in the thread before the pull request
   appears. A maintainer who read plan A should never be surprised by
   diff B.
+
