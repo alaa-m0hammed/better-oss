@@ -186,6 +186,54 @@ Run it the same way locally:
 Pull requests from forks do not receive secrets, so only the universal rules run
 for them; recheck those PRs yourself before merging.
 
+## Automation
+
+Two workflows keep the issue tracker and the pull request list tidy. Both pin
+their action to a full commit SHA, as described under CI.
+
+### Pull request labels
+
+`.github/workflows/labeler.yml` runs `actions/labeler` on every pull request and
+labels it from the files it changes. The rules are in `.github/labeler.yml`:
+
+- `skills/<name>/**` adds `skill:<name>`.
+- `skills/*/rubric.md`, `skills/*/procedure.md` and
+  `skills/*/references/evidence-guide.md` add `rubric`.
+- `core/voice_guard/**`, `core/ship_gate/**` and `hooks/**` add `hooks`.
+- `core/pr_monitor/**` adds `monitor`.
+- `cli/**` and `core/init.py` add `installer`.
+- `tests/**` adds `tests`; `evals/**` adds `evals`.
+- `.github/**` and `scripts/**` add `ci`.
+- `docs/**` and `*.md` add `documentation`; `*.md` matches root-level files only.
+
+A pull request can get several labels. `sync-labels` is on, so a label goes away
+again when the pull request stops changing matching files.
+
+The workflow runs on `pull_request_target` so that it can label pull requests
+from forks. That event runs with write access, so the job must never check out
+or run the pull request's code: it only reads the list of changed files. Do not
+add an `actions/checkout` step to it.
+
+The rules are static. When you add a skill, add a `skill:<name>` rule to
+`.github/labeler.yml`, and add the skill to the `gh label create` loop under
+Labels.
+
+### Stale issues and pull requests
+
+`.github/workflows/stale.yml` runs `actions/stale` every day at 05:30 UTC. You
+can also start it by hand from the Actions tab (Stale, then Run workflow).
+
+- An issue is marked stale after 90 days without activity and closed 14 days
+  later. For a pull request the numbers are 45 and 14.
+- Items labelled `good first issue`, `help wanted`, `maintainer` or `release`
+  are exempt, and so are draft pull requests.
+- The messages follow CONTRIBUTING.md: the item may be closed with a note, and
+  you are welcome to reopen it.
+
+To change the numbers or the exemptions, edit the inputs under `with:` in the
+workflow. To preview a change on a fork, add `debug-only: true`, start the
+workflow by hand and read the log; remove the line before merging.
+
 ## Dependabot
 
 Dependabot opens weekly pull requests for the installer's npm dependencies
