@@ -70,3 +70,19 @@ def test_commands_exist_and_have_descriptions():
     for name in ("init", "ship-gate", "monitor"):
         text = (ROOT / "commands" / f"{name}.md").read_text()
         assert text.startswith("---\n") and "description:" in text.split("---")[1]
+
+
+def test_marketplace_has_a_description_and_a_square_icon():
+    import struct
+
+    market = load(".claude-plugin/marketplace.json")
+    assert isinstance(market.get("description"), str)
+    assert market["description"].strip()
+
+    icon = ROOT / ".claude-plugin" / "icon.png"
+    assert icon.is_file()
+    data = icon.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    width, height = struct.unpack(">II", data[16:24])
+    assert 512 <= width <= 2048 and width == height
+    assert len(data) < 2_000_000
