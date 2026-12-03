@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A clearer README: a logo and a one-sentence definition at the top, a "Why" and
+  "Who it is for" section, a FAQ, separate paths for new and experienced
+  contributors, live repository badges, a "What better-oss will not do" section, a
+  non-affiliation note, a Sponsors section (visibility, never influence) and a star
+  history chart. A new `llms.txt` summarizes the project for
+  AI assistants and crawlers.
 - A `PR health` workflow that checks every pull request against the rules in
   CONTRIBUTING.md and reports in the job summary. It is advisory by default and
   can be switched to enforcing with the `PR_HEALTH_ENFORCE` repository variable.
