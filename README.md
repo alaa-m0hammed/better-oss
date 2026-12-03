@@ -140,8 +140,10 @@ report security problems through [SECURITY.md](SECURITY.md).
 
 ## License
 
-Open Source Under Apache 2.0 [Apache-2.0](LICENSE).
+The code is open source under [Apache-2.0](LICENSE).
+
+The branding and artwork are not part of that license: the project name, the logo
+and the plugin icon are Copyright © 2026 Eric Michel, all rights reserved. See
+[BRANDING.md](BRANDING.md).
 
 Original Author: Eric Michel.
-
-Copyright. All rights reserved.
