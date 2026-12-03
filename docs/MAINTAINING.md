@@ -131,10 +131,39 @@ for your approval.
   `mobeloper/better-oss`, workflow `release.yml` and environment `npm-publish`.
   The workflow uses Node 24 because trusted publishing needs a recent npm. Check
   npm's current documentation when you set it up, as this feature is new.
+- **If the publish job fails with `E403 ... OIDC permission denied`.** The
+  workflow got its token and npm refused it, which means the Trusted Publisher
+  entry does not match. Nothing was published. Compare the entry on the package's
+  Settings page with what this workflow presents: owner `mobeloper`, repository
+  `better-oss`, workflow `release.yml` (the file name only, not the path),
+  environment `npm-publish`. A wrong environment name, a path in the workflow
+  field, or an entry saved on another package are the usual causes. After fixing
+  it, open the failed run, choose *Re-run failed jobs*, and approve the
+  `npm-publish` deployment again; no new tag or version is needed.
 - **Manual fallback.** If the workflow's publish step is not set up, publish by
   hand from `cli/` after the tag exists; the rest of the release is unchanged.
 
+## Release smoke test
+
+After the publish job, the `smoke` job checks what was just published:
+
+1. waits for the registry to serve the tag's version (up to 10 minutes);
+2. runs `npx better-oss-cli@<version> --version` and compares it with the tag;
+3. runs `init --no-plugin --home <temp>` and checks the four example files exist;
+4. installs the plugin from `mobeloper/better-oss` into a throwaway
+   `CLAUDE_CONFIG_DIR` and checks `claude plugin list`.
+
+A failure is loud and does not unpublish anything; fix the package and publish a
+new tag. If the plugin step starts needing a login, stop the job and document the
+credential instead of letting it pass silently.
+
 ## CI
+
+Workflows pin every action to a full commit SHA with the tag in a trailing
+comment, for example `uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0`.
+A tag can move; the SHA cannot, and `release.yml` publishes to npm with an
+OIDC token. Dependabot still proposes updates for the `github-actions` ecosystem:
+when you take one, update the SHA and the comment together.
 
 `ci.yml` runs on every push to `main` and every pull request: `ruff` and `pytest`
 on Python 3.9 and 3.13, the installer tests on Node 18 and 22, and the leak

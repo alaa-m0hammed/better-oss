@@ -26,6 +26,19 @@ are welcome; see [SUPPORT.md](SUPPORT.md).
 
 Issues labelled `good first issue` and `help wanted` are good places to start.
 
+## Development setup
+
+The scripts need Python 3.9+ and the standard library only; the installer needs
+Node 18+. Install the checks once:
+
+```sh
+python3 -m pip install --upgrade pip ruff pytest pre-commit
+pre-commit install          # run the hooks on every commit
+pre-commit run --all-files  # or check the whole tree now
+```
+
+The hooks run `ruff`, the personal-data and symlink check, and `pytest`.
+
 ## What must not go in a contribution
 
 Everything you add here is public and permanent, and the people who install
@@ -139,9 +152,10 @@ branch, or pipe a hook command into the script (see [AGENTS.md](AGENTS.md)).
 - Fill in the pull request template. It asks how you tested and how AI was used.
 - **What CI checks.** Branch names are a convention that keeps the history
   readable; CI does not check them. CI runs `ruff` and `pytest` (Python 3.9 and
-  3.13), the personal-data and symlink check, and the installer tests (Node 18 and
-  22). Run the same commands from "Before you open a pull request" so your pull
-  request is green the first time.
+  3.13), the personal-data and symlink check, the installer tests (Node 18 and
+  22), and `claude plugin validate .` plus `claude plugin validate skills` over
+  the plugin manifest and the skill frontmatter. Run the same commands from
+  "Before you open a pull request" so your pull request is green the first time.
 
 ## Changing a rubric
 
