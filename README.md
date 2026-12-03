@@ -65,7 +65,7 @@ post every word yourself.**
 </tr>
 </table>
 
-<sub><b>Early, and moving.</b> The repository is under two weeks old; figures as of 3 December 2026. The badges above are live, and the roadmap is in the open.</sub>
+<sub><b>Early, and moving.</b> The badges above are live, and the roadmap is in the open.</sub>
 
 </div>
 
