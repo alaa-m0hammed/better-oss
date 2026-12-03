@@ -1,0 +1,45 @@
+"skill:issue-scout":
+  - changed-files:
+      - any-glob-to-any-file: ['skills/issue-scout/**']
+"skill:issue-select":
+  - changed-files:
+      - any-glob-to-any-file: ['skills/issue-select/**']
+"skill:plan-check":
+  - changed-files:
+      - any-glob-to-any-file: ['skills/plan-check/**']
+"skill:pr-precheck":
+  - changed-files:
+      - any-glob-to-any-file: ['skills/pr-precheck/**']
+"skill:repro-check":
+  - changed-files:
+      - any-glob-to-any-file: ['skills/repro-check/**']
+rubric:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'skills/*/rubric.md'
+          - 'skills/*/procedure.md'
+          - 'skills/*/references/evidence-guide.md'
+hooks:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'core/voice_guard/**'
+          - 'core/ship_gate/**'
+          - 'hooks/**'
+monitor:
+  - changed-files:
+      - any-glob-to-any-file: ['core/pr_monitor/**']
+installer:
+  - changed-files:
+      - any-glob-to-any-file: ['cli/**', 'core/init.py']
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ['tests/**']
+evals:
+  - changed-files:
+      - any-glob-to-any-file: ['evals/**']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'scripts/**']
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/**', '*.md']
