@@ -26,6 +26,10 @@ are welcome; see [SUPPORT.md](SUPPORT.md).
 
 Issues labelled `good first issue` and `help wanted` are good places to start.
 
+Your code contributions are under the project's Apache-2.0 license. The logo, icon and
+other artwork are not; they are copyrighted by the original author. See
+[BRANDING.md](BRANDING.md) before changing or adding any artwork.
+
 ## Development setup
 
 The scripts need Python 3.9+ and the standard library only; the installer needs

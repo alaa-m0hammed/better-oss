@@ -14,6 +14,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Licensing is now stated plainly: the code stays Apache-2.0, while the logo, icon,
+  other artwork and the project name are copyrighted by the original author and are
+  not covered by that license. See the new BRANDING.md, the README and CONTRIBUTING.md.
+- A new plugin icon (`.claude-plugin/icon.png`) for the marketplace listing: a
+  600×600 PNG that replaces the first placeholder icon.
 - Commit messages may use either `[fix] text` or the conventional `fix: text` style,
   from one list of types, so contributors who already write conventional commits
   pass the check.
