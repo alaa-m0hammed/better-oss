@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A `PR health` workflow that checks every pull request against the rules in
+  CONTRIBUTING.md and reports in the job summary. It is advisory by default and
+  can be switched to enforcing with the `PR_HEALTH_ENFORCE` repository variable.
+
+### Changed
+
+- Commit messages may use either `[fix] text` or the conventional `fix: text` style,
+  from one list of types, so contributors who already write conventional commits
+  pass the check.
+
 ## [0.1.0] - 2026-11-23
 
 First production release.

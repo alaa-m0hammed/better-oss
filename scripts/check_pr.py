@@ -5,10 +5,14 @@ Errors fail the check; warnings are shown but do not. No model calls, and the
 untrusted PR title and body are read from the event file, never interpolated
 into a shell.
 
-  python3 scripts/check_pr.py --event "$GITHUB_EVENT_PATH" --base <sha> --head <sha>
+  python3 scripts/check_pr.py --event "$GITHUB_EVENT_PATH" --base <sha> --head <sha> [--advisory]
+
+--advisory shows errors as warnings and always exits 0, so the check informs
+without blocking. The PR health workflow runs in this mode unless the repository
+variable PR_HEALTH_ENFORCE is set to "true".
 
 Errors (draft PRs get warnings instead, so work in progress is not nagged):
-  commit-prefix     every commit subject starts with [add], [update] or [fix]
+  commit-prefix     every commit subject starts with a type, as `[fix] text` or `fix: text`
   pr-description    Summary, Testing and "AI use" are filled in, not template text
   rubric-evidence   a rubric/procedure/evidence-guide change fills in all four
                     evidence bullets of the PR template
@@ -31,7 +35,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-PREFIX = re.compile(r"^\[(add|update|fix)\] \S")
+# Both commit styles are accepted, from one list of types: `[fix] text`, `fix: text`
+# and `fix(scope): text`.
+TYPES = "add|update|fix|feat|docs|test|ci|chore|refactor|perf|build|style|release"
+TYPE_LIST = TYPES.replace("|", ", ")
+PREFIX = re.compile(rf"^(\[({TYPES})\]|({TYPES})(\([\w./-]+\))?!?:) \S")
 RUBRIC_FILES = re.compile(r"^skills/[^/]+/(rubric\.md|procedure\.md|references/evidence-guide\.md)$")
 USER_FACING = re.compile(r"^(skills/|core/|hooks/|commands/|defaults/|cli/bin/|cli/package\.json$)")
 CODE = re.compile(r"^(core/|cli/bin/)")
@@ -79,7 +87,7 @@ def evaluate(title, body, labels, files, commits, changed_lines, draft=False, bo
         bad = [s for s, _ in commits if not s.startswith("Merge ") and not PREFIX.match(s)]
         if bad:
             out.append(Finding(err, "commit-prefix",
-                               "Commit subjects must start with [add], [update] or [fix]: "
+                               f"Commit subjects must start with a type, as `[fix] text` or `fix: text` (types: {TYPE_LIST}): "
                                + "; ".join(repr(s[:60]) for s in bad[:3]) + ("..." if len(bad) > 3 else "")))
 
         problems = []
@@ -160,15 +168,21 @@ def main():
     ap.add_argument("--event", required=True, help="path to the pull_request event JSON")
     ap.add_argument("--base", required=True)
     ap.add_argument("--head", required=True)
+    ap.add_argument("--advisory", action="store_true",
+                    help="show errors as warnings and exit 0 (inform without blocking)")
     args = ap.parse_args()
     pr = json.loads(Path(args.event).read_text())["pull_request"]
     files, lines, commits = gather(args.base, args.head)
     login = (pr.get("user") or {}).get("login", "")
     findings = evaluate(pr.get("title", ""), pr.get("body") or "", [label["name"] for label in pr.get("labels", [])],
                         files, commits, lines, draft=bool(pr.get("draft")), bot=login.endswith("[bot]"))
+    if args.advisory:
+        findings = [Finding("warning", f.code, f.message) if f.level == "error" else f for f in findings]
     for f in findings:
         print(f"::{f.level} title={f.code}::{f.message}")
     text = render(findings)
+    if args.advisory and findings:
+        text += "\n\nAdvisory mode: these do not block the pull request."
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:

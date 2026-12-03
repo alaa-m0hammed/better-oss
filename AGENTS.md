@@ -50,7 +50,8 @@ Claude config is untouched.
 
 ## Conventions
 
-- Commit messages: `[add] ...`, `[update] ...`, `[fix] ...`; one logical change per commit.
+- Commit messages: `[add] ...`, `[update] ...`, `[fix] ...`, or conventional `fix: ...` / `fix(scope): ...`
+  (types listed in CONTRIBUTING.md); one logical change per commit.
 - Python 3.9+, standard library only. Add no dependency without an issue first.
 - Keep the `SKILL.md` frontmatter (`name`, `description`) and the `pr-precheck`
   file layout in `skills/pr-precheck/CONTRACT.md`: the ship-gate reads those paths.

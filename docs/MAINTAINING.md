@@ -168,8 +168,22 @@ when you take one, update the SHA and the comment together.
 `ci.yml` runs on every push to `main` and every pull request: `ruff` and `pytest`
 on Python 3.9 and 3.13, the installer tests on Node 18 and 22, and the leak
 check. After it has run once, require these checks in the `main` branch rule:
-`Python 3.9`, `Python 3.13`, `Personal data and symlinks`, `Installer (Node 18)`
-and `Installer (Node 22)`.
+`Python 3.9`, `Python 3.13`, `Personal data and symlinks`, `Plugin manifest and skills`,
+`Installer (Node 18)` and `Installer (Node 22)`.
+
+### PR health
+
+`pr-checks.yml` runs `scripts/check_pr.py` on every pull request and reports in the
+job summary and as annotations. It checks commit prefixes (either `[fix] text` or
+`fix: text`), a filled-in description, rubric evidence for rubric changes, and a
+CHANGELOG line for user-facing changes (skipped by the `skip-changelog` label).
+
+It runs in **advisory mode** by default: problems show as warnings and the check
+never fails. To start enforcing, set the repository variable
+`PR_HEALTH_ENFORCE` to `true` (Settings > Secrets and variables > Actions >
+Variables), then add `PR health` to the required checks in the `main` rule. Do that
+only after contributors see the PR template when they open a PR: `gh pr create
+--body` skips it, and most outside PRs so far would have failed the description rule.
 
 **Project-private terms.** The leak check built into the repo only knows
 universal rules (home paths, emails, tokens, symlinks). If there are words that
