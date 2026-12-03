@@ -1,0 +1,24 @@
+# better-oss
+
+> better-oss is a Claude Code plugin that helps you find, claim, plan and ship a pull request to someone else's open source repository, and checks every draft against a written rubric before it goes out. It grades and drafts; the human posts every word.
+
+The code is open source under Apache-2.0. The name, logo and artwork are copyrighted by the original author (see BRANDING.md). The project is pre-1.0 and has a single maintainer.
+
+## Docs
+
+- [README](https://github.com/mobeloper/better-oss/blob/main/README.md): what it is, install, five-minute start, FAQ, limits
+- [Worked example](https://github.com/mobeloper/better-oss/blob/main/examples/walkthrough.md): a whole run on a real issue
+- [Architecture](https://github.com/mobeloper/better-oss/blob/main/docs/architecture.md): how the skills and hooks fit together
+- [Threat model](https://github.com/mobeloper/better-oss/blob/main/docs/threat-model.md): trust boundaries around the hooks and the ship manifest
+- [Roadmap](https://github.com/mobeloper/better-oss/blob/main/docs/ROADMAP.md): what comes next
+
+## Contributing
+
+- [CONTRIBUTING.md](https://github.com/mobeloper/better-oss/blob/main/CONTRIBUTING.md): setup, checks, branches, commits and pull requests
+- [Open issues](https://github.com/mobeloper/better-oss/issues): every roadmap item is an issue
+
+## Optional
+
+- [SECURITY.md](https://github.com/mobeloper/better-oss/blob/main/SECURITY.md): how to report a security problem
+- [GOVERNANCE.md](https://github.com/mobeloper/better-oss/blob/main/GOVERNANCE.md)
+- [BRANDING.md](https://github.com/mobeloper/better-oss/blob/main/BRANDING.md): what is and is not under Apache-2.0

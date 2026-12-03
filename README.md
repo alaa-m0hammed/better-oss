@@ -1,19 +1,79 @@
-# better-oss
+<div align="center">
 
-Skills and guardrail hooks for making robust, reliable open source
-contributions, as a [Claude Code](https://claude.com/claude-code) plugin.
+<img src=".claude-plugin/icon.png" width="140" alt="better-oss logo">
 
-** Open For Contributions! **
+<h1>better-oss</h1>
 
-![CI](https://github.com/mobeloper/better-oss/actions/workflows/ci.yml/badge.svg)
-![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
-![Status: pre-1.0](https://img.shields.io/badge/status-pre--1.0-orange)
+<h3>A Claude Code plugin for reliable open source contributions</h3>
+
+<p>
+Find, claim, plan and ship a pull request to someone else's repository,<br>
+and hold every draft to a written rubric before it goes out.<br>
+<b>It grades and drafts. You post every word yourself.</b>
+</p>
+
+<p>
+<a href="https://github.com/mobeloper/better-oss/actions/workflows/ci.yml"><img src="https://github.com/mobeloper/better-oss/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+<img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0">
+<img src="https://img.shields.io/badge/status-pre--1.0-orange?style=flat-square" alt="Status: pre-1.0">
+<a href="https://github.com/mobeloper/better-oss/stargazers"><img src="https://img.shields.io/github/stars/mobeloper/better-oss?style=flat-square" alt="GitHub stars"></a>
+<a href="https://github.com/mobeloper/better-oss/forks"><img src="https://img.shields.io/github/forks/mobeloper/better-oss?style=flat-square" alt="GitHub forks"></a>
+<a href="https://github.com/mobeloper/better-oss/graphs/contributors"><img src="https://img.shields.io/github/contributors/mobeloper/better-oss?style=flat-square" alt="Contributors"></a>
+<a href="https://github.com/mobeloper/better-oss/labels/good%20first%20issue"><img src="https://img.shields.io/github/issues/mobeloper/better-oss/good%20first%20issue?label=good%20first%20issues&color=7057ff&style=flat-square" alt="Good first issues"></a>
+</p>
+
+<p>
+<a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+<a href="#five-minute-start"><b>Quick start</b></a> &nbsp;·&nbsp;
+<a href="examples/walkthrough.md"><b>Worked example</b></a> &nbsp;·&nbsp;
+<a href="docs/ROADMAP.md"><b>Roadmap</b></a> &nbsp;·&nbsp;
+<a href="#faq"><b>FAQ</b></a> &nbsp;·&nbsp;
+<a href="#contributing"><b>Contribute</b></a>
+</p>
+
+</div>
+
+<table align="center">
+<tr>
+<td align="center" width="33%"><h3>🔎 Find</h3>Pick an issue that is free, small and worth your time.</td>
+<td align="center" width="33%"><h3>📝 Plan</h3>Check your repro and plan before you write code.</td>
+<td align="center" width="33%"><h3>🚀 Ship</h3>Open a PR the maintainers will want to review.</td>
+</tr>
+</table>
+
+> [!NOTE]
+> better-oss is an independent open-source project. It is not affiliated with,
+> endorsed by or sponsored by Anthropic. Claude and Claude Code are named only
+> to describe the tool it plugs into.
+
+## Why better-oss
 
 Contributing to a stranger's repo goes wrong in predictable ways: an issue
 someone already claimed, a "repro" nobody can rerun, a plan that wanders, a PR
 that does more than it says, a comment that sounds like a bot. better-oss holds
 each step to a written rubric before it goes out. It **grades and drafts; you
 post every word yourself.**
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center"><h2>24</h2><sub>pull requests merged</sub></td>
+<td align="center"><h2>5</h2><sub>contributors</sub></td>
+<td align="center"><h2>16</h2><sub>issues closed</sub></td>
+<td align="center"><h2>v0.1.0</h2><sub>released</sub></td>
+</tr>
+</table>
+
+<sub><b>Early, and moving.</b> The repository is under two weeks old; figures as of 3 December 2026. The badges above are live, and the roadmap is in the open.</sub>
+
+</div>
+
+**Who it is for.** Anyone sending a pull request to a project they do not
+maintain: first-time contributors who want a checked path through the unwritten
+rules, and experienced contributors who want the same checks to run every time.
+It works with any language, because the grading is about the contribution
+process, not the code.
 
 ```mermaid
 flowchart LR
@@ -28,14 +88,24 @@ flowchart LR
 
 | Piece | What it does |
 |---|---|
-| `issue-scout` | Searches GitHub with your own queries, ranks results cheaply, grades the best few. |
-| `issue-select` | Grades one issue against a rubric: unclaimed? small? the maintainers alive? AI-friendly? |
-| `repro-check` | Grades your claim comment and repro report before you post them. |
-| `plan-check` | Grades your plan and plan comment against the issue and your repro. |
-| `pr-precheck` | Grades your PR title, description and diff against your plan and the repo's own rules. |
-| **voice-guard** (hook) | Holds every outgoing `gh` comment and PR body against your voice guide. |
-| **ship-gate** (hook) | Before `gh pr create`: runs your repo's checks, then `pr-precheck`; blocks the PR if either fails. |
-| **pr-monitor** | Reads your open PR (read-only) and drafts your next move: a review reply, a rebase plan, a nudge, or a wait note. |
+| 🔎 `issue-scout` | Searches GitHub with your own queries, ranks results cheaply, grades the best few. |
+| 🎯 `issue-select` | Grades one issue against a rubric: unclaimed? small? the maintainers alive? AI-friendly? |
+| 🧪 `repro-check` | Grades your claim comment and repro report before you post them. |
+| 📝 `plan-check` | Grades your plan and plan comment against the issue and your repro. |
+| ✅ `pr-precheck` | Grades your PR title, description and diff against your plan and the repo's own rules. |
+| 🗣️ **voice-guard** (hook) | Holds every outgoing `gh` comment and PR body against your voice guide. |
+| 🚦 **ship-gate** (hook) | Before `gh pr create`: runs your repo's checks, then `pr-precheck`; blocks the PR if either fails. |
+| 👀 **pr-monitor** | Reads your open PR (read-only) and drafts your next move: a review reply, a rebase plan, a nudge, or a wait note. |
+
+## What better-oss will not do
+
+| 🚫 It will not | Why you can trust that |
+|---|---|
+| **Post for you** | It grades and drafts. You post every comment and open every pull request yourself. |
+| **Touch GitHub beyond reading** | The monitor's `gh` access is a read-only allowlist in code. |
+| **Let a crash through** | The hooks fail closed: if one crashes, the command is blocked. |
+| **Keep your files in the plugin** | Your voice guide and notes live in `~/.claude/better-oss/`, so updates never overwrite them. The code never edits your Claude `settings.json`. |
+| **Replace your judgment** | The rubrics grade and cite evidence. A person decides what goes out. |
 
 ## Install
 
@@ -111,7 +181,7 @@ working, see [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Limits
 
-- Pre-1.0 (`0.0.1`). The rubrics and files may change.
+- Pre-1.0 (`0.1.0`). The rubrics and files may change.
 - Built and tested on macOS. The hooks call `python3`, so Windows is untested
   and probably needs work ([see the open issues](https://github.com/mobeloper/better-oss/issues)).
 - The scripts, hooks, skills' structure and docs have automated tests, but the
@@ -129,14 +199,83 @@ after it (Windows support, more examples, a standalone CLI) is in
 [docs/ROADMAP.md](docs/ROADMAP.md); every item is a
 [GitHub issue](https://github.com/mobeloper/better-oss/issues).
 
+## FAQ
+
+**What is better-oss?** A Claude Code plugin with five skills, two hooks and a
+read-only monitor that help you contribute to other people's open source
+repositories. See [What is in it](#what-is-in-it).
+
+**Does it post to GitHub for me?** No. It grades and drafts. You post every
+comment and open every pull request. The monitor's `gh` access is a read-only
+allowlist in code.
+
+**Which languages and repositories does it work with?** Any. The rubrics grade
+the contribution process (is the issue free, does the PR match the plan), not
+the code. Your own `fit-profile.md` says which languages and repositories you want.
+
+**What does it cost?** The plugin is free and open source. Grading calls the
+model, and in the author's runs a candidate costs roughly $0.20; your cost
+depends on your setup.
+
+**Does it work on Windows?** Untested, and probably needs work. It is the
+biggest open limit ([#4](https://github.com/mobeloper/better-oss/issues/4)).
+
+**Is it ready for production?** It is pre-1.0. The scripts, hooks and structure
+are tested; the rubrics' judgments are checked by hand. See [Limits](#limits).
+
 ## Contributing
 
-Issues, rubric tuning, examples and fixes are WELCOME! 
+Issues, rubric tuning, examples and fixes are welcome. Pick the path that fits:
 
-Start with
-[CONTRIBUTING.md](CONTRIBUTING.md); [AGENTS.md](AGENTS.md) is the short guide
-for coding agents. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and
-report security problems through [SECURITY.md](SECURITY.md).
+- **New to open source?** Start with the
+  [`good first issue`](https://github.com/mobeloper/better-oss/labels/good%20first%20issue)
+  items. Each says what to do and what "done" looks like, and
+  [CONTRIBUTING.md](CONTRIBUTING.md) walks through the checks to run before a
+  pull request. If you are unsure, ask in
+  [Discussions](https://github.com/mobeloper/better-oss/discussions) first.
+- **Experienced?** The
+  [`help wanted`](https://github.com/mobeloper/better-oss/labels/help%20wanted)
+  items cover Windows support for the hooks, the evals suite, and rubric
+  changes. Rubric changes need a before and after verdict on a real case; see
+  [Changing a rubric](CONTRIBUTING.md#changing-a-rubric).
+
+### Contributors
+
+Thank you to everyone who has shipped a change.
+
+<a href="https://github.com/mobeloper/better-oss/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=mobeloper/better-oss" alt="Avatars of the people who have contributed to better-oss">
+</a>
+
+[AGENTS.md](AGENTS.md) is the short guide for coding agents. Please follow the
+[Code of Conduct](CODE_OF_CONDUCT.md), and report security problems through
+[SECURITY.md](SECURITY.md).
+
+## Sponsors
+
+better-oss is free, and the code stays open source under Apache-2.0. It has a
+single maintainer, and grading calls a paid model, so the project has real
+running costs. Sponsorship would go to three things: maintainer time, the model
+credits that the evals suite needs to run in CI ([#16](https://github.com/mobeloper/better-oss/issues/16)),
+and Windows support for the hooks ([#4](https://github.com/mobeloper/better-oss/issues/4)).
+
+**What a sponsor gets.** A clearly labeled place in this section, with a logo and
+a link, and a say in nothing else. **Sponsorship buys visibility, never
+influence:** no amount of money changes the rubrics, the roadmap or any verdict,
+and sponsors never appear inside the tools' output.
+
+**Who it suits.** Companies and foundations that rely on open source
+contributions flowing well (maintainers drowning in low-quality pull requests is
+the problem this tool attacks), and teams that build on Claude Code.
+
+There are no sponsors yet, so this spot is open. To start a conversation, open a
+[discussion](https://github.com/mobeloper/better-oss/discussions/new?category=general).
+The most useful non-financial help is a pull request, a well-written issue, or a
+real case that a rubric graded wrongly.
+
+## Star history
+
+[![Star history chart for better-oss](https://api.star-history.com/svg?repos=mobeloper/better-oss&type=Date)](https://star-history.com/#mobeloper/better-oss&Date)
 
 ## License
 
