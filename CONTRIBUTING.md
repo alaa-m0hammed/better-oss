@@ -143,7 +143,8 @@ branch, or pipe a hook command into the script (see [AGENTS.md](AGENTS.md)).
   `docs/5-go-search-strategy`. With no issue, leave the number out:
   `docs/clarify-env-setup`. The branch type is separate from the commit prefix
   below.
-- Commit messages start with `[add]`, `[update]` or `[fix]`.
+- Commit messages start with a type, in either style: `[fix] text` or `fix: text` (also `fix(scope): text`). Types: `add`, `update`, `fix`, `feat`, `docs`, `test`, `ci`,
+  `chore`, `refactor`, `perf`, `build`, `style`, `release`. Merge commits are exempt.
 - Please sign off your commits (`git commit -s`) to certify the
   [Developer Certificate of Origin](https://developercertificate.org/). This is
   requested and not yet enforced.
@@ -156,6 +157,12 @@ branch, or pipe a hook command into the script (see [AGENTS.md](AGENTS.md)).
   22), and `claude plugin validate .` plus `claude plugin validate skills` over
   the plugin manifest and the skill frontmatter. Run the same commands from
   "Before you open a pull request" so your pull request is green the first time.
+  A `PR health` check also reads your pull request against the rules in this
+  file: commit prefixes, a filled-in description (Summary, Testing and an
+  "AI use:" line), the rubric evidence section, and a CHANGELOG line for
+  user-facing changes (a maintainer can add the `skip-changelog` label when none
+  is needed). It is **advisory for now**: it shows what to fix and does not block
+  the merge.
 
 ## Changing a rubric
 
